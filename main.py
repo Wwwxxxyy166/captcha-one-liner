@@ -1,22 +1,24 @@
-"""Entry for make.fun bounty "Funniest CAPTCHA One-Liner".
+"""Entry for the make.fun bounty "Funniest CAPTCHA One-Liner".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+The whole program is one small step: put the entry line into
+/output/entry.txt where the bounty runner looks for it.
 """
 
-import os
+from pathlib import Path
 
+# The entry line, exactly as submitted to the bounty.
 LINE = "Prove you're human by selecting all the traffic lights — and also, quietly, all your remaining patience."
+
+# The folder and file the bounty runner expects.
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
 def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 104 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    # Ensure the output folder is present before writing.
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Write the line word for word: no trailing newline, no extra files.
+    OUTPUT_FILE.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
